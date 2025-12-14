@@ -20,7 +20,7 @@ def connect_to_s3():
         s3 = session.resource('s3')
         print("Successfully connected to S3")
         return s3
-    except Exception as e:
+    except botocore.exceptions.ClientError as e:
         print(f"Error connecting to S3: {e}")
         return None
 
@@ -32,7 +32,7 @@ def list_s3_buckets(s3):
         for bucket in buckets:
             print(f"  - {bucket.name}")
         return buckets
-    except Exception as e:
+    except botocore.exceptions.ClientError as e:
         print(f"Error listing buckets: {e}")
         return []
 
@@ -47,7 +47,7 @@ def connect_to_ec2(region='us-east-1'):
         ec2 = session.resource('ec2')
         print(f"Successfully connected to EC2 in {region}")
         return ec2
-    except Exception as e:
+    except botocore.exceptions.ClientError as e:
         print(f"Error connecting to EC2: {e}")
         return None
 
@@ -59,7 +59,7 @@ def list_ec2_instances(ec2):
         for instance in instances:
             print(f"  - {instance.id} ({instance.state['Name']})")
         return list(instances)
-    except Exception as e:
+    except botocore.exceptions.ClientError as e:
         print(f"Error listing instances: {e}")
         return []
 
