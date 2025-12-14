@@ -4,9 +4,8 @@ Basic AWS operations using boto2 (legacy AWS SDK)
 Compatible with Python 3.8 runtime
 """
 
-import boto
-from boto.s3.connection import S3Connection
-from boto.ec2.connection import EC2Connection
+import boto3
+import botocore.exceptions
 import sys
 import os
 
