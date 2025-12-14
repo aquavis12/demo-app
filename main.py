@@ -57,7 +57,7 @@ def list_ec2_instances(ec2):
         instances = ec2.instances.all()
         print("\nEC2 Instances:")
         for instance in instances:
-            print(f"  - {instance.id} ({instance.state})")
+            print(f"  - {instance.id} ({instance.state['Name']})")
         return list(instances)
     except Exception as e:
         print(f"Error listing instances: {e}")
