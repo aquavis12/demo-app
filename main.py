@@ -37,28 +37,28 @@ def list_s3_buckets(s3):
         return []
 
 def connect_to_ec2(region='us-east-1'):
-    """Connect to EC2 using boto2"""
+    """Connect to EC2 using boto3"""
     try:
-        conn = EC2Connection(
+        session = boto3.Session(
             aws_access_key_id=os.environ.get('AWS_ACCESS_KEY_ID'),
             aws_secret_access_key=os.environ.get('AWS_SECRET_ACCESS_KEY'),
-            region=boto.ec2.get_region(region)
+            region_name=region
         )
+        ec2 = session.resource('ec2')
         print(f"Successfully connected to EC2 in {region}")
-        return conn
+        return ec2
     except Exception as e:
         print(f"Error connecting to EC2: {e}")
         return None
 
-def list_ec2_instances(conn):
+def list_ec2_instances(ec2):
     """List all EC2 instances"""
     try:
-        reservations = conn.get_all_reservations()
+        instances = ec2.instances.all()
         print("\nEC2 Instances:")
-        for reservation in reservations:
-            for instance in reservation.instances:
-                print(f"  - {instance.id} ({instance.state})")
-        return reservations
+        for instance in instances:
+            print(f"  - {instance.id} ({instance.state})")
+        return list(instances)
     except Exception as e:
         print(f"Error listing instances: {e}")
         return []
